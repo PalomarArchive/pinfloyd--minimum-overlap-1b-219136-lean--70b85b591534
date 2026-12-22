@@ -23,8 +23,11 @@ After [our submission #1381](https://github.com/teorth/optimizationproblems/pull
 J. P. Samar [submitted #1383](https://github.com/teorth/optimizationproblems/pull/1383)
 with a stronger claimed bound of `0.380854836288324860` on the same 219,136 cells
 using `D = 2^128`.
-As of 22 December 2026, both submissions await acceptance and independent
-verification, and this project neither checks nor relies on the calculations in #1383.
+As of 22 December 2026, the registry lists both
+[PF2026-1b](https://github.com/teorth/optimizationproblems/commit/ab4516bc5da9500220bcfd844cf102ef104ee682)
+and [Sam2026p](https://github.com/teorth/optimizationproblems/commit/f4080b1cc3168c1aaedf64c1e4d778467741ad6f)
+with asterisks pending independent third-party verification.
+This project neither checks nor relies on the calculations in #1383.
 
 ## Checking the proof
 

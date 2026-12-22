@@ -41,15 +41,17 @@ sources:
     authors: ["Corollary Labs"]
     location: "https://github.com/corollarylabs/erdos-minimum-overlap-c5/tree/a23da9839b1e706f9b3ef8c5906f1968a4d97d83"
     relationship: "background"
-  - title: "Sam2026p, submission #1383"
+  - title: "Sam2026p, merged pull request #1383 (f4080b1)"
     authors: ["J. P. Samar"]
     type: "web discussion"
     location: "https://github.com/teorth/optimizationproblems/pull/1383"
     id: "https://github.com/jsamar/optimizationproblems/commit/fe9a29e2e2d397e50bec6a1e56811fbe911b2eff"
     relationship: "background"
     note: >-
-      As of 22 December 2026, our bound is not the strongest claimed.
-      Samar reports 0.380854836288324860 on 219,136 cells with D = 2^128.
+      As of 22 December 2026, the registry lists PF2026-1b and Sam2026p
+      with asterisks pending independent third-party verification.
+      Samar's stronger bound on 219,136 cells with D = 2^128 rounds upward
+      to 0.380854836288324860 at 18 decimal places.
       This project neither verifies nor uses the calculations in #1383.
 related_formalizations:
   - id: "https://github.com/jsamar/erdos36-upper-bound-lean4/tree/57b2c92af632a1754383cea0808d40269a74fb44"
