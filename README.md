@@ -7,16 +7,16 @@ This Lean project proves `C(1b) ≤ M < 0.380854836288324906` for the
 M = 3385499465470243300449635963235296453 / 8889212221811624900044209715624804352
 ```
 
-For the [published heights](https://github.com/pinfloyd/minimum-overlap-1b-219136/tree/320d6284a905d7ab23623ce8c57e2d7c40e4cb27), put
+For the [published construction](https://github.com/pinfloyd/minimum-overlap-1b-219136/tree/320d6284a905d7ab23623ce8c57e2d7c40e4cb27), put
 `N = 219136`, `D = 2^53` and `h = 2/N`. On cell `i` of [−1,1] set
 `f = q[i]/D` and `g = 1 − f`. Both functions vanish outside the interval.
 Write `H(x)` for the integral of `f(t) g(t+x)` over [−1,1].
 
-* `erdos_1b_witness_upper` proves admissibility, the upper bound on
-  `H(x)` for every real shift and the resulting bound on `C(1b)`.
-* `erdos_1b_witness_peak` proves `H(56832 h) = M`.
-
-This proves the maximum for this pair. Optimality among all pairs, uniqueness
+The single theorem `erdos_1b_witness_upper_and_peak` constructs one vector
+of heights. It proves that the resulting pair is admissible, that
+`H(x) ≤ M` for every real shift and that `H(56832 h) = M` for the same pair.
+It follows that this pair has maximum overlap exactly `M` and that
+`C(1b) ≤ M`. Optimality among all pairs, uniqueness
 of the shift and the link to the discrete problem are outside the claim.
 
 After [our submission #1381](https://github.com/teorth/optimizationproblems/pull/1381),
@@ -41,20 +41,33 @@ With the dependencies available, run from the repository root
 lake build Challenge Solution
 ```
 
-The imports order the text and range modules in a single chain, so Lake builds
-them one at a time without setting `LEAN_NUM_THREADS`. The Lake configuration
-increases the stack for the input proof. A fresh build is needed if the heights change.
-
-The two placeholders in `Challenge.lean` specify the comparison targets.
-`Solution.lean` proves them independently of that module. The proof uses
+The input and range modules form a single dependency chain. No custom
+stack size or `LEAN_NUM_THREADS` setting is required. The one placeholder
+in `Challenge.lean` specifies the target selected by `comparator.json`.
+`Solution.lean` proves it independently of the challenge module using
 only `propext`, `Classical.choice` and `Quot.sound` as axioms.
-`comparator.json` selects both results for comparison.
 
 `Overlap/Foundation.lean` proves admissibility, attainment on the grid,
 the exact sum at a grid shift and the implication for the registry constant.
-The input proof identifies the list of heights with the decimal text.
+`InputRows.witness` reads the 107 rows of `Coefficients.A` in order.
+Each row holds 2,048 coefficients, least significant first, in base 2^126.
+Lean checks the range, mass and the two input sequences for the packed product.
 The arithmetic proof checks 214 blocks of the integer product covering all
 438,271 interior grid shifts. Block 79 also certifies the displayed peak.
+
+## Checking the published file
+
+Lean proves the claims about the numerical witness without reading
+`heights.txt`. To check the separate link to the published file, run
+
+```sh
+python verify_heights.py
+```
+
+This Python 3.10+ standard-library program decodes the coefficients in
+`Overlap/Packed.lean`, checks their order and compares every height with
+its decimal line in `heights.txt`. It also checks the file's SHA-256.
+This file comparison is a program check outside the Lean theorem.
 
 ## Credits and scope
 

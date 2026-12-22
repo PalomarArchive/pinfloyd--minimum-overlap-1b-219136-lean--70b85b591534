@@ -59,10 +59,12 @@ related_formalizations:
     note: "J. P. Samar's block convolution and supporting modules. See NOTICE for attribution and changes."
 status:
   scope: >-
-    The formalization connects the published decimal file to an admissible pair,
-    its exact maximum and the continuous registry bound. It makes no claim of
-    minimality of the maximizing shift, global optimality, or equivalence to
-    the discrete problem.
+    Lean constructs one numerical witness, proves admissibility and the
+    exact maximum for that pair and derives the continuous registry bound.
+    The separate program verify_heights.py compares the packed coefficients
+    with the published heights.txt. This comparison is outside the theorem.
+    No minimality of the shift, global optimality or equivalence to the
+    discrete problem is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -93,7 +95,8 @@ automation:
 fidelity:
   divergences: >-
     The positive shift uses g(t+x). The proof establishes attainment at the
-    stated shift without selecting the least maximizer.
+    stated shift without selecting the least maximizer. The theorem asserts
+    existence of a single witness and does not refer to a file.
 review:
   status: "self-assessed"
   reviewers: []
@@ -103,16 +106,11 @@ review:
 alignment:
   namespace: "_root_"
   statements:
-    - source: "Upper bound for the published 219,136-cell witness"
-      lean: "erdos_1b_witness_upper"
+    - source: "Upper bound and attainment at grid shift 56832 for one 219,136-cell pair"
+      lean: "erdos_1b_witness_upper_and_peak"
       module: "Solution"
       status: "proved"
-      note: "The integral is bounded by M for all real shifts."
-    - source: "Attainment at grid shift 56832"
-      lean: "erdos_1b_witness_peak"
-      module: "Solution"
-      status: "proved"
-      note: "Equality is for the overlap of this particular pair."
+      note: "The same pair has overlap at most M for all real shifts and exactly M at 56832 h."
 acknowledgements: >-
   J. P. Samar, Nakul Tiruviluamala, Shuang Sun, QUANTÆGIS, Corollary Labs
   and the Lean and Mathlib communities.

@@ -11,6 +11,8 @@ Numerical provenance
 The public heights by pinfloyd refine Nakul Tiruviluamala's Tir2026-1b-v4.
 His construction builds on the witness by Shuang Sun (Sun2026-1b),
 which refines QUANTÆGIS (Qua2026) and Corollary Labs (Cor2026).
+The Lean witness uses the packed integers in Overlap/Packed.lean.
+The separate program verify_heights.py compares them to heights.txt.
 The following upstream notice is reproduced from Sun's SEED_LICENSE_1b.txt.
 https://github.com/DeepLSUN/optimization-certificates/blob/0c6a2ea7660f6ee9ac14b7d307ee82e5d9c22db1/bound-1b/SEED_LICENSE_1b.txt
 
