@@ -82,7 +82,31 @@ The seven files in `Erdos36UpperBound/` come unchanged from
 The formalization is distributed under [Apache-2.0](LICENSE).
 No separate licence is asserted here for the height data.
 
-pinfloyd used UMC, their verification system, to check the mathematical result.
+UMC is a verification system developed by pinfloyd. Its implementation is
+not published.
+
+Before verification, the author fixed the mathematical statement and the
+conditions that the result had to satisfy. UMC checked whether each of
+these conditions was supported by evidence of the required kind.
+
+For the mathematical claim, UMC checked that the Lean kernel accepted
+proofs establishing the admissibility of the step-function pair, the
+reduction from continuous shifts to the grid, the exact maximum M, its
+attainment at grid shift 56832, and the bound C(1b) ≤ M <
+0.380854836288324906, all for the same vector of heights.
+
+UMC also required an exact match, in order, between all 219,136 heights
+encoded in the Lean proof and the published heights.txt. This comparison
+was performed by verify_heights.py and is outside the Lean theorem.
+
+UMC accepted the result only after all specified conditions were supported
+by the required evidence. Agreement between numerical calculations alone
+was insufficient.
+
+UMC relied on the author for the correspondence between the formal
+statement and the registry definition, and for the completeness of the
+specified conditions.
+
 OpenAI Codex helped write search and verification programs, prepare integer
 certificates, develop Lean proofs, build the project and interpret the outputs.
 Claude assisted with comparisons of statements to the source and checked
