@@ -1,0 +1,99 @@
+version: "v0.4"
+project:
+  name: "A 219,136-cell upper bound for the minimum overlap constant"
+  description: >-
+    For the continuous minimum overlap constant C(1b), a pair of step
+    functions on 219,136 cells gives C(1b) ≤ M < 0.380854836288324906.
+    Lean proves the bound for all real shifts and equality to the rational
+    value M at shift 2 × 56832 / 219136 for this pair.
+    pinfloyd used UMC, their verification system, to check the mathematical result.
+  authors: ["pinfloyd"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["pinfloyd"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B75"]
+sources:
+  - title: "Minimum overlap upper bound on 219,136 cells"
+    authors: ["pinfloyd"]
+    type: "other"
+    location: "https://github.com/pinfloyd/minimum-overlap-1b-219136/tree/320d6284a905d7ab23623ce8c57e2d7c40e4cb27"
+    relationship: "formalizes"
+  - title: "Optimization problems, constant 1b"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/1b.md"
+    relationship: "background"
+  - title: "Tir2026-1b-v4"
+    authors: ["Nakul Tiruviluamala"]
+    type: "other"
+    location: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/fe2c00328f700e918dc24972cebde44234f5e412/C_1b_ub_v2"
+    relationship: "adapts"
+    note: "The heights were refined on the same grid."
+  - title: "Sun2026-1b"
+    authors: ["Shuang Sun"]
+    location: "https://github.com/DeepLSUN/optimization-certificates/tree/0c6a2ea7660f6ee9ac14b7d307ee82e5d9c22db1/bound-1b"
+    relationship: "background"
+  - title: "Qua2026"
+    authors: ["QUANTÆGIS"]
+    location: "https://github.com/quantaegis-research/erdos-minimum-overlap/tree/97bf27abfaec021f64261efa9eeb62ecc5b39d09"
+    relationship: "background"
+  - title: "Cor2026"
+    authors: ["Corollary Labs"]
+    location: "https://github.com/corollarylabs/erdos-minimum-overlap-c5/tree/a23da9839b1e706f9b3ef8c5906f1968a4d97d83"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/jsamar/erdos36-upper-bound-lean4/tree/57b2c92af632a1754383cea0808d40269a74fb44"
+    relationship: "builds-on"
+    note: "J. P. Samar's block convolution and supporting modules. See NOTICE for attribution and changes."
+status:
+  scope: >-
+    The formalization connects the published decimal file to an admissible pair,
+    its exact maximum and the continuous registry bound. It makes no claim of
+    minimality of the maximizing shift, global optimality, or equivalence to
+    the discrete problem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        AI assistance with search code, exact checks, generation of arithmetic
+        certificates, Lean proofs, interpretation of outputs and documentation.
+        Lean 4.36.0 with Mathlib checks the formal proofs.
+      cost:
+        wall_time: "not tracked end to end"
+        spend_usd: "not tracked"
+        hardware: "local machine for computation and checking"
+      prompting_notes: "The human maintainer selected the target, fixed the claims and requested explicit checks."
+  spend_usd: "not tracked"
+  notes: >-
+    pinfloyd approved the mathematical statements and checking criteria.
+    pinfloyd used UMC, their verification system, to check the mathematical result.
+    AI assistance also covered cross-checks of statements and earlier outputs.
+fidelity:
+  divergences: >-
+    The positive shift uses g(t+x). The proof establishes attainment at the
+    stated shift without selecting the least maximizer.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The maintainer approved the target statements. No independent human review of
+    this Lean development is claimed.
+alignment:
+  namespace: "_root_"
+  statements:
+    - source: "Upper bound for the published 219,136-cell witness"
+      lean: "erdos_1b_witness_upper"
+      module: "Solution"
+      status: "proved"
+      note: "The integral is bounded by M for all real shifts."
+    - source: "Attainment at grid shift 56832"
+      lean: "erdos_1b_witness_peak"
+      module: "Solution"
+      status: "proved"
+      note: "Equality is for the overlap of this particular pair."
+acknowledgements: >-
+  J. P. Samar, Nakul Tiruviluamala, Shuang Sun, QUANTÆGIS, Corollary Labs
+  and the Lean and Mathlib communities.

@@ -1,0 +1,64 @@
+# A 219,136-cell upper bound for the minimum overlap constant
+
+This Lean project proves `C(1b) ≤ M < 0.380854836288324906` for the
+[continuous registry definition](https://github.com/teorth/optimizationproblems/blob/main/constants/1b.md), where
+
+```text
+M = 3385499465470243300449635963235296453 / 8889212221811624900044209715624804352
+```
+
+For the [published heights](https://github.com/pinfloyd/minimum-overlap-1b-219136/tree/320d6284a905d7ab23623ce8c57e2d7c40e4cb27), put
+`N = 219136`, `D = 2^53` and `h = 2/N`. On cell `i` of [−1,1] set
+`f = q[i]/D` and `g = 1 − f`. Both functions vanish outside the interval.
+Write `H(x)` for the integral of `f(t) g(t+x)` over [−1,1].
+
+* `erdos_1b_witness_upper` proves admissibility, the upper bound on
+  `H(x)` for every real shift and the resulting bound on `C(1b)`.
+* `erdos_1b_witness_peak` proves `H(56832 h) = M`.
+
+This proves the maximum for this pair. Optimality among all pairs, uniqueness
+of the shift and the link to the discrete problem are outside the claim.
+
+## Checking the proof
+
+On Windows, clone with `git -c core.autocrlf=false clone` and the repository URL.
+Keep `heights.txt` in LF format, with the final newline. Its SHA-256 is
+`a41be8756fd9aa408cb656cd148dbdbf9b6c1564db23badff1a7af2325ac6532`.
+Use Lean 4.36.0 and the Mathlib revision in `lake-manifest.json`.
+With the dependencies available, run from the repository root
+
+```sh
+LEAN_NUM_THREADS=3 lake build Challenge Solution
+```
+
+The example uses a POSIX shell. On PowerShell set `$env:LEAN_NUM_THREADS = "3"`
+and run `lake build Challenge Solution`. The Lake configuration increases the
+stack for the input proof. A fresh build is needed if the heights change.
+
+The two placeholders in `Challenge.lean` specify the comparison targets.
+`Solution.lean` proves them independently of that module. The proof uses
+only `propext`, `Classical.choice` and `Quot.sound` as axioms.
+`comparator.json` selects both results for comparison.
+
+`Overlap/Foundation.lean` proves admissibility, attainment on the grid,
+the exact sum at a grid shift and the implication for the registry constant.
+The input proof identifies the list of heights with the decimal text.
+The arithmetic proof checks 214 blocks of the integer product covering all
+438,271 interior grid shifts. Block 79 also certifies the displayed peak.
+
+## Credits and scope
+
+pinfloyd refined [Nakul Tiruviluamala's Tir2026-1b-v4](https://github.com/theslyprofessor/opt-certs-2026-12/tree/fe2c00328f700e918dc24972cebde44234f5e412/C_1b_ub_v2).
+The earlier steps are [Shuang Sun](https://github.com/DeepLSUN/optimization-certificates/tree/0c6a2ea7660f6ee9ac14b7d307ee82e5d9c22db1/bound-1b),
+[QUANTÆGIS](https://github.com/quantaegis-research/erdos-minimum-overlap/tree/97bf27abfaec021f64261efa9eeb62ecc5b39d09) and [Corollary Labs](https://github.com/corollarylabs/erdos-minimum-overlap-c5/tree/a23da9839b1e706f9b3ef8c5906f1968a4d97d83).
+See [NOTICE](NOTICE) for the inherited MIT notices.
+
+The seven files in `Erdos36UpperBound/` come unchanged from
+[J. P. Samar's formalization](https://github.com/jsamar/erdos36-upper-bound-lean4/tree/57b2c92af632a1754383cea0808d40269a74fb44).
+`Overlap/Arithmetic.lean` identifies the adapted parts.
+The formalization is distributed under [Apache-2.0](LICENSE).
+No separate licence is asserted here for the height data.
+
+pinfloyd used UMC, their verification system, to check the mathematical result.
+AI assisted with the numerical search, programming, Lean proofs and review.
+See [formalization.yaml](formalization.yaml) for the scope of the human review.

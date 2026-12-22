@@ -1,0 +1,38 @@
+A 219,136-cell upper bound for the minimum overlap constant
+pinfloyd used UMC, their verification system, to check the mathematical result.
+
+Lean formalization
+Includes seven unchanged modules by J. P. Samar, Copyright 2026 J. P. Samar.
+Overlap/Arithmetic.lean adapts portions of his DirectConv.lean.
+https://github.com/jsamar/erdos36-upper-bound-lean4/tree/57b2c92af632a1754383cea0808d40269a74fb44
+The Apache License, Version 2.0, is reproduced in LICENSE.
+
+Numerical provenance
+The public heights by pinfloyd refine Nakul Tiruviluamala's Tir2026-1b-v4.
+His construction builds on the witness by Shuang Sun (Sun2026-1b),
+which refines QUANTÆGIS (Qua2026) and Corollary Labs (Cor2026).
+The following upstream notice is reproduced from Sun's SEED_LICENSE_1b.txt.
+https://github.com/DeepLSUN/optimization-certificates/blob/0c6a2ea7660f6ee9ac14b7d307ee82e5d9c22db1/bound-1b/SEED_LICENSE_1b.txt
+
+MIT License
+
+Copyright (c) 2026 Corollary Labs
+Copyright (c) 2026 QUANTÆGIS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
