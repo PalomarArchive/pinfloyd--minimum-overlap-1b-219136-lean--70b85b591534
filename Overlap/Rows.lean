@@ -2,6 +2,7 @@ module
 
 public import Overlap.Arithmetic
 public import Overlap.Inputs
+import Overlap.Mass
 
 @[expose] public section
 

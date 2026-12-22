@@ -2,6 +2,7 @@ module
 
 public import Overlap.Packed
 public import Erdos36UpperBound.DirectConvZip
+import Overlap.Rows
 
 @[expose] public section
 

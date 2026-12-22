@@ -35,12 +35,12 @@ Use Lean 4.36.0 and the Mathlib revision in `lake-manifest.json`.
 With the dependencies available, run from the repository root
 
 ```sh
-LEAN_NUM_THREADS=3 lake build Challenge Solution
+lake build Challenge Solution
 ```
 
-The example uses a POSIX shell. On PowerShell set `$env:LEAN_NUM_THREADS = "3"`
-and run `lake build Challenge Solution`. The Lake configuration increases the
-stack for the input proof. A fresh build is needed if the heights change.
+The imports order the text and range modules in a single chain, so Lake builds
+them one at a time without setting `LEAN_NUM_THREADS`. The Lake configuration
+increases the stack for the input proof. A fresh build is needed if the heights change.
 
 The two placeholders in `Challenge.lean` specify the comparison targets.
 `Solution.lean` proves them independently of that module. The proof uses

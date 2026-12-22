@@ -4,6 +4,7 @@ import all Init.Data.Repr
 import all Init.Data.List.Basic
 
 public import Overlap.Decimal
+import Overlap.TextPart12
 
 @[expose] public section
 
