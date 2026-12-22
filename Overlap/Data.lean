@@ -13,17 +13,16 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 4000000
 
 theorem data :
-    ∃ q : Fin 219136 → Nat,
-      String.join ((List.ofFn q).map (fun a => toString a ++ "\n")) = publishedHeights ∧
-      (∀ i, q i ≤ 9007199254740992) ∧
-      2 * ∑ i, q i = 219136 * 9007199254740992 ∧
-      (∀ k : ℤ, -(219136 : ℤ) < k → k < 219136 → total 9007199254740992 q k ≤ cap) ∧
-      total 9007199254740992 q 56832 = cap := by
-  obtain ⟨q, txt, hflat, hlen, hA, hB⟩ := InputRows.from_file
-  obtain ⟨hq, mass⟩ := input_ok q hflat
-  refine ⟨q, txt, hq, mass, ?_⟩
-  have hpoly := inputs q rows hflat hlen
-  rw [hA, hB] at hpoly
+    let q := InputRows.witness
+    (∀ i, q i ≤ 9007199254740992) ∧
+    2 * ∑ i, q i = 219136 * 9007199254740992 ∧
+    (∀ k : ℤ, -(219136 : ℤ) < k → k < 219136 → total 9007199254740992 q k ≤ cap) ∧
+    total 9007199254740992 q 56832 = cap := by
+  let q := InputRows.witness
+  obtain ⟨hq, mass⟩ := InputRows.input_ok
+  refine ⟨hq, mass, ?_⟩
+  have hpoly := inputs q rows witness_eq lengths
+  rw [a_ok, b_ok] at hpoly
   have co := coefficient 219136 9007199254740992 (2 ^ 126)
     (by decide +kernel) (by decide +kernel) q hq _ _ hpoly.1 hpoly.2
   have all := outputLimb 126 11 107 (by decide) A B

@@ -37,11 +37,12 @@ theorem outside (f g : ℝ → ℝ) (hg : ∀ t ∉ Set.Icc (-1:ℝ) 1, f t = 0 
   exact mul_eq_zero_of_right _ (hg _ htx).2
 end Complete
 
-theorem erdos_1b_witness_upper : WitnessUpper := by
-  unfold WitnessUpper
+theorem erdos_1b_witness_upper_and_peak : WitnessUpperAndPeak := by
+  unfold WitnessUpperAndPeak
   intro N D M
-  obtain ⟨q, txt, hq, hmass, ht, _⟩ := Complete.data
-  refine ⟨q, txt, hq, hmass, ?_⟩
+  let q := InputRows.witness
+  obtain ⟨hq, hmass, ht, hit⟩ := Complete.data
+  refine ⟨q, hq, hmass, ?_⟩
   intro h cell f g I X admissible H bounds C
   have hn : 0 < N := by decide
   have hd : 0 < D := by decide
@@ -62,19 +63,10 @@ theorem erdos_1b_witness_upper : WitnessUpper := by
     refine csSup_le ne ?_
     rintro _ ⟨x, _, rfl⟩
     exact every x
-  refine ⟨ok, every, reg.1, reg.2.1, ub, reg.2.1.trans ub, ?_⟩
-  change ratio < _
-  norm_num [ratio]
-
-theorem erdos_1b_witness_peak : WitnessPeak := by
-  unfold WitnessPeak
-  intro N D M
-  obtain ⟨q, txt, hq, hmass, _, hit⟩ := Complete.data
-  refine ⟨q, txt, hq, hmass, ?_⟩
-  intro h cell f g I H
-  have val := erdos_1b_grid_value N D (by decide) (by decide) q hq hmass
   have he : H f g ((↑(56832:ℤ) : ℝ) * h) =
       2 * (total D q 56832 : ℝ) / ((N:ℝ) * (D:ℝ)^2) :=
     val 56832 (by decide) (by decide)
   rw [show ((56832:ℤ):ℝ) = 56832 by norm_num, show total D q 56832 = cap from hit] at he
-  exact he.trans scale_eq
+  refine ⟨ok, every, he.trans scale_eq, reg.1, reg.2.1, ub, reg.2.1.trans ub, ?_⟩
+  change ratio < _
+  norm_num [ratio]

@@ -15,7 +15,6 @@ name = "Erdos36UpperBound"
 
 [[lean_lib]]
 name = "Overlap"
-moreLeanArgs = ["-j2", "-s2097152"]
 
 [[lean_lib]]
 name = "Challenge"

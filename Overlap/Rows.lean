@@ -20,25 +20,9 @@ theorem collapse (B m : Nat) (rows : List (List Nat)) (h : ∀ xs ∈ rows, xs.l
     have ht : ∀ ys ∈ xs, ys.length = m := fun y hy => h y (List.mem_cons_of_mem _ hy)
     rw [List.map_cons, List.flatten_cons, polyEval_append, polyEval, hx, ih ht]
 
-theorem packedFront (xs : List Nat) : front xs = polyEval (2 ^ 126) xs := by
-  induction xs with
-  | nil => rfl
-  | cons x xs ih =>
-    change x + (front xs <<< 126) = _
-    rw [polyEval, Nat.shiftLeft_eq, ih, Nat.mul_comm (polyEval _ xs)]
-
-def complement (x : Nat) := 9007199254740992 - x
-
-theorem packedBack (xs : List Nat) :
-    back xs = front (xs.reverse.map complement) := by
-  unfold front back
-  rw [List.foldl_eq_foldr_reverse, List.foldr_map]
-  rfl
-
 theorem evalRows (rs : List (List Nat)) (h : ∀ xs ∈ rs, xs.length = 2048) :
     polyEval (2 ^ (126 * 2 ^ 11)) (rs.map front) = polyEval (2 ^ 126) rs.flatten := by
-  have he : front = polyEval (2^126) := funext packedFront
-  rw [he, Nat.pow_mul]
+  rw [Nat.pow_mul]
   exact collapse _ 2048 rs h
 
 theorem evalFn {N : Nat} (q : Fin N → Nat) (B : Nat) :
@@ -80,7 +64,7 @@ theorem inputs {N : Nat} (q : Fin N → Nat) (rs : List (List Nat))
       simpa only [flipRow, List.length_map, List.length_reverse] using hs ys hm
     have hb : (rs.map back).reverse = (rs.map flipRow).reverse.map front := by
       rw [List.map_reverse, List.map_map]
-      exact congrArg List.reverse (congrArg (fun f => rs.map f) (show back = front ∘ flipRow from funext packedBack))
+      exact congrArg List.reverse (congrArg (fun f => rs.map f) (show back = front ∘ flipRow from rfl))
     have hfl : (rs.map flipRow).reverse.flatten = (rs.flatten.reverse.map complement) := by
       rw [List.reverse_flatten, List.map_flatten, List.map_reverse, List.map_map]
       rfl
