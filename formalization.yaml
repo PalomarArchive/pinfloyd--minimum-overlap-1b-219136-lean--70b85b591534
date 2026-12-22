@@ -41,6 +41,16 @@ sources:
     authors: ["Corollary Labs"]
     location: "https://github.com/corollarylabs/erdos-minimum-overlap-c5/tree/a23da9839b1e706f9b3ef8c5906f1968a4d97d83"
     relationship: "background"
+  - title: "Sam2026p, submission #1383"
+    authors: ["J. P. Samar"]
+    type: "web discussion"
+    location: "https://github.com/teorth/optimizationproblems/pull/1383"
+    id: "https://github.com/jsamar/optimizationproblems/commit/fe9a29e2e2d397e50bec6a1e56811fbe911b2eff"
+    relationship: "background"
+    note: >-
+      As of 22 December 2026, our bound is not the strongest claimed.
+      Samar reports 0.380854836288324860 on 219,136 cells with D = 2^128.
+      This project neither verifies nor uses the calculations in #1383.
 related_formalizations:
   - id: "https://github.com/jsamar/erdos36-upper-bound-lean4/tree/57b2c92af632a1754383cea0808d40269a74fb44"
     relationship: "builds-on"
@@ -57,20 +67,27 @@ status:
 automation:
   methods:
     - method: "agent"
+      models: ["OpenAI Codex"]
       tool_setup: >-
-        AI assistance with search code, exact checks, generation of arithmetic
-        certificates, Lean proofs, interpretation of outputs and documentation.
-        Lean 4.36.0 with Mathlib checks the formal proofs.
+        OpenAI Codex helped write search and verification programs, prepare
+        integer certificates, develop Lean proofs, build the project and
+        interpret the outputs.
       cost:
         wall_time: "not tracked end to end"
         spend_usd: "not tracked"
         hardware: "local machine for computation and checking"
       prompting_notes: "The human maintainer selected the target, fixed the claims and requested explicit checks."
+    - method: "agent"
+      models: ["Claude"]
+      tool_setup: >-
+        Claude assisted with comparisons of statements to the source and
+        checked selected files and calculation outputs.
   spend_usd: "not tracked"
   notes: >-
     pinfloyd approved the mathematical statements and checking criteria.
     pinfloyd used UMC, their verification system, to check the mathematical result.
-    AI assistance also covered cross-checks of statements and earlier outputs.
+    These AI checks do not constitute independent human review.
+    Lean 4.36.0 and Mathlib checked the proofs locally.
 fidelity:
   divergences: >-
     The positive shift uses g(t+x). The proof establishes attainment at the

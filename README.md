@@ -19,6 +19,13 @@ Write `H(x)` for the integral of `f(t) g(t+x)` over [−1,1].
 This proves the maximum for this pair. Optimality among all pairs, uniqueness
 of the shift and the link to the discrete problem are outside the claim.
 
+After [our submission #1381](https://github.com/teorth/optimizationproblems/pull/1381),
+J. P. Samar [submitted #1383](https://github.com/teorth/optimizationproblems/pull/1383)
+with a stronger claimed bound of `0.380854836288324860` on the same 219,136 cells
+using `D = 2^128`.
+As of 22 December 2026, both submissions await acceptance and independent
+verification, and this project neither checks nor relies on the calculations in #1383.
+
 ## Checking the proof
 
 On Windows, clone with `git -c core.autocrlf=false clone` and the repository URL.
@@ -60,5 +67,9 @@ The formalization is distributed under [Apache-2.0](LICENSE).
 No separate licence is asserted here for the height data.
 
 pinfloyd used UMC, their verification system, to check the mathematical result.
-AI assisted with the numerical search, programming, Lean proofs and review.
+OpenAI Codex helped write search and verification programs, prepare integer
+certificates, develop Lean proofs, build the project and interpret the outputs.
+Claude assisted with comparisons of statements to the source and checked
+selected files and calculation outputs. These AI checks do not constitute
+independent human review. Lean 4.36.0 and Mathlib checked the proofs locally.
 See [formalization.yaml](formalization.yaml) for the scope of the human review.
